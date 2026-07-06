@@ -1,0 +1,57 @@
+---
+format: 4
+metadata:
+  name: offer
+  system: offer
+  deploy_to: k8s
+  lang: java
+  lang_version: 17
+spec:
+  - data:
+      deployment:
+        port: 8275
+        replicas: 1
+
+        labels:
+          cdek.tech/domain: ek5
+          cdek.tech/subdomain: commerce
+          cdek.tech/component: offer
+          cdek.tech/name: offer
+
+        request_cpu: 3000
+        limit_mem: 2024
+        liveness_probe_http_path:  /actuator/health/liveness
+        readiness_probe_http_path:  /actuator/health/readiness
+        prometheus_metrics_http_path: /actuator/prometheus
+        readiness_probe_initial_delay_seconds: 60
+        consul_probe_http_path: /actuator/health/readiness
+        jaeger_tracing: "true"
+        prestop_cmd: ["sh", "-c", "sleep", "30"]
+        opensearch_log_format: json
+        java_tool_options: "-XX:MaxRAMPercentage=65.0 -Dspring.config.import=kubernetes: -Dspring.cloud.kubernetes.reload.enabled=false"
+        image: docker.cdek.ru/offer
+        image_pull_policy: Always
+      configuration:
+        config/application.yaml:
+          format: yaml
+          file: "config/application.yaml"
+
+  - subject:
+      environment: ["dev2", "preproduction", "edu"]
+    data:
+      deployment:
+        replicas: 1
+        request_mem: 1024
+        limit_mem: 1536
+        request_cpu: 100
+        limit_cpu: 2000
+
+  - subject:
+      environment: [ "production" ]
+    data:
+      deployment:
+        replicas: 2
+        request_mem: 2048
+        limit_mem: 3072
+        request_cpu: 1000
+        limit_cpu: 4000

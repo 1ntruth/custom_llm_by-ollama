@@ -1,0 +1,20 @@
+# Build
+target/
+
+# IDE
+.idea/workspace.xml
+.idea/httpRequests/
+.idea/dataSources/
+.idea/dataSources.local.xml
+.idea/shelf/
+
+# OS
+.DS_Store
+
+# Docker runtime data
+postgres/data/
+ollama/
+
+# Secrets
+*.env
+.env.*

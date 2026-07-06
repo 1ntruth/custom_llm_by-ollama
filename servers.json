@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "ragdb",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "ragdb",
+      "Username": "postgres",
+      "SSLMode": "prefer"
+    }
+  }
+}
